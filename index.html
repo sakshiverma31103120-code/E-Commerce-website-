@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Online Hub — Everything You Love, All in One Place. Shop premium electronics, fashion, home decor, beauty, sports equipment, and more. Free shipping on orders over $99." />
+  <meta name="author" content="Online Hub" />
+  <meta property="og:title" content="Online Hub — Premium Tech & Lifestyle Store">
+  <meta property="og:description" content="Discover premium electronics, fashion, and lifestyle products at Online Hub.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/cat_electronics.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>Online Hub — Premium Tech & Lifestyle Store</title>
+  <meta name="description" content="Discover premium electronics, fashion, and lifestyle products at Online Hub. Experience a modern, seamless shopping experience with top-tier brands.">
+  <meta name="keywords" content="ecommerce, online shopping, electronics, fashion, premium products">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+
+  <!-- CSS Files (order matters) -->
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+</head>
+
+<body>
+
+  <!-- ── Page Loader ──────────────────────────────────────────── -->
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-logo">
+      <span>Online Hub</span>
+      <div class="loader-bar">
+        <div class="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Announcement Bar ─────────────────────────────────────── -->
+  <div class="announcement-bar" id="announcement-bar" role="banner">
+    <span>🎉 Free shipping on orders over $99 · Use code <strong>SAVE10</strong> for 10% off · <a href="pages/shop.html">Shop Now →</a></span>
+    <button class="announcement-bar-close" id="announcement-close" aria-label="Close announcement">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <!-- ── Navigation ───────────────────────────────────────────── -->
+  <nav class="navbar navbar-transparent" data-transparent="true" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="navbar-logo" aria-label="Online Hub - Home">
+          <div class="navbar-logo-icon" aria-hidden="true">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+          <span class="navbar-logo-text">Online<span>Hub</span></span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="navbar-nav" aria-label="Site navigation">
+          <div class="nav-item">
+            <a href="index.html" class="nav-link active">Home</a>
+          </div>
+
+          <!-- Shop Mega Menu -->
+          <div class="nav-item">
+            <a href="pages/shop.html" class="nav-link" id="shop-nav-link">
+              Shop <i class="fa-solid fa-chevron-down nav-arrow"></i>
+            </a>
+            <div class="mega-menu" role="menu" aria-label="Shop categories">
+              <div class="mega-menu-grid">
+                <a href="pages/shop.html?category=electronics" class="mega-menu-item" role="menuitem">
+                  <div class="mega-menu-item-icon">💻</div>
+                  <div>
+                    <div class="mega-menu-item-label">Electronics</div>
+                    <div class="mega-menu-item-count">8 Products</div>
+                  </div>
+                </a>
+                <a href="pages/shop.html?category=fashion" class="mega-menu-item" role="menuitem">
+                  <div class="mega-menu-item-icon">👕</div>
+                  <div>
+                    <div class="mega-menu-item-label">Fashion</div>
+                    <div class="mega-menu-item-count">8 Products</div>
+                  </div>
+                </a>
+                <a href="pages/shop.html?category=home" class="mega-menu-item" role="menuitem">
+                  <div class="mega-menu-item-icon">🛋️</div>
+                  <div>
+                    <div class="mega-menu-item-label">Home & Living</div>
+                    <div class="mega-menu-item-count">7 Products</div>
+                  </div>
+                </a>
+                <a href="pages/shop.html?category=beauty" class="mega-menu-item" role="menuitem">
+                  <div class="mega-menu-item-icon">✨</div>
+                  <div>
+                    <div class="mega-menu-item-label">Beauty</div>
+                    <div class="mega-menu-item-count">6 Products</div>
+                  </div>
+                </a>
+                <a href="pages/shop.html?category=sports" class="mega-menu-item" role="menuitem">
+                  <div class="mega-menu-item-icon">🏋️</div>
+                  <div>
+                    <div class="mega-menu-item-label">Sports</div>
+                    <div class="mega-menu-item-count">6 Products</div>
+                  </div>
+                </a>
+                <a href="pages/shop.html?category=books" class="mega-menu-item" role="menuitem">
+                  <div class="mega-menu-item-icon">📚</div>
+                  <div>
+                    <div class="mega-menu-item-label">Books</div>
+                    <div class="mega-menu-item-count">5 Products</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-item">
+            <a href="pages/shop.html?filter=trending" class="nav-link">Trending</a>
+          </div>
+          <div class="nav-item">
+            <a href="pages/shop.html?filter=new" class="nav-link">New Arrivals</a>
+          </div>
+          <div class="nav-item">
+            <a href="pages/shop.html?filter=sale" class="nav-link" style="color:var(--color-error);">Sale <i class="fa-solid fa-bolt" style="font-size:.65rem;"></i></a>
+          </div>
+        </nav>
+
+        <!-- Search Bar -->
+        <div class="navbar-search" role="search">
+          <label for="navbar-search-input" class="sr-only">Search products</label>
+          <i class="navbar-search-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="navbar-search-input"
+            class="navbar-search-input"
+            placeholder="Search products..."
+            autocomplete="off"
+            aria-label="Search products"
+          />
+          <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="navbar-actions">
+          <!-- Wishlist -->
+          <a href="pages/wishlist.html" class="navbar-action-btn" aria-label="Wishlist" title="Wishlist" id="wishlist-nav-btn">
+            <i class="fa-regular fa-heart fa-lg" aria-hidden="true"></i>
+            <span class="btn-badge wishlist-count" style="display:none;">0</span>
+          </a>
+
+          <!-- Cart -->
+          <a href="pages/cart.html" class="navbar-action-btn" aria-label="Shopping Cart" title="Cart" id="cart-nav-btn">
+            <i class="fa-regular fa-bag-shopping fa-lg" aria-hidden="true"></i>
+            <span class="btn-badge cart-count" style="display:none;">0</span>
+          </a>
+
+          <!-- Profile Dropdown -->
+          <div class="dropdown">
+            <button class="navbar-profile" id="profile-btn" aria-label="My Account" aria-haspopup="true" aria-expanded="false">
+              <div class="profile-avatar-small" aria-hidden="true">U</div>
+            </button>
+            <div class="dropdown-menu" id="profile-dropdown" role="menu">
+              <a href="pages/login.html" class="dropdown-item" role="menuitem"><i class="fa-regular fa-user"></i> Sign In</a>
+              <a href="pages/login.html#signup" class="dropdown-item" role="menuitem"><i class="fa-solid fa-user-plus"></i> Create Account</a>
+            </div>
+          </div>
+
+          <!-- Mobile Toggle -->
+          <button class="navbar-mobile-toggle" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+
+      </div><!-- /navbar-inner -->
+    </div><!-- /container -->
+  </nav>
+
+  <!-- ── Mobile Menu ───────────────────────────────────────────── -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation menu">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="navbar-logo">
+        <div class="navbar-logo-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+        <span class="navbar-logo-text">Online<span>Hub</span></span>
+      </a>
+      <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile site navigation">
+      <a href="index.html" class="mobile-nav-link active">
+        <div class="mobile-nav-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></div>
+        Home
+      </a>
+      <a href="pages/shop.html" class="mobile-nav-link">
+        <div class="mobile-nav-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></div>
+        Shop All
+      </a>
+      <a href="pages/shop.html?category=electronics" class="mobile-nav-link">
+        <div class="mobile-nav-icon">💻</div>
+        Electronics
+      </a>
+      <a href="pages/shop.html?category=fashion" class="mobile-nav-link">
+        <div class="mobile-nav-icon">👕</div>
+        Fashion
+      </a>
+      <a href="pages/shop.html?category=home" class="mobile-nav-link">
+        <div class="mobile-nav-icon">🛋️</div>
+        Home & Living
+      </a>
+      <a href="pages/shop.html?category=beauty" class="mobile-nav-link">
+        <div class="mobile-nav-icon">✨</div>
+        Beauty
+      </a>
+      <a href="pages/shop.html?category=sports" class="mobile-nav-link">
+        <div class="mobile-nav-icon">🏋️</div>
+        Sports
+      </a>
+      <a href="pages/shop.html?category=books" class="mobile-nav-link">
+        <div class="mobile-nav-icon">📚</div>
+        Books
+      </a>
+      <a href="pages/wishlist.html" class="mobile-nav-link">
+        <div class="mobile-nav-icon"><i class="fa-regular fa-heart" aria-hidden="true"></i></div>
+        Wishlist
+      </a>
+      <a href="pages/dashboard.html" class="mobile-nav-link">
+        <div class="mobile-nav-icon"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+        My Account
+      </a>
+    </nav>
+
+    <div class="mobile-menu-actions">
+      <a href="pages/login.html" class="btn btn-primary" style="flex:1;">Sign In</a>
+      <a href="pages/cart.html" class="btn btn-secondary" style="flex:1;">
+        <i class="fa-regular fa-bag-shopping"></i> Cart
+        <span class="cart-count" style="display:none;"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── Page Content ──────────────────────────────────────────── -->
+  <main class="page-content" style="padding-top:0;">
+
+    <!-- ════════════════════════════════════════════════════════
+         HERO SECTION
+         ════════════════════════════════════════════════════════ -->
+    <section class="hero" aria-label="Hero section" id="hero">
+      <!-- Background elements -->
+      <div class="hero-bg" aria-hidden="true">
+        <div class="dot-grid"></div>
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-inner">
+
+          <!-- Hero Text Content -->
+          <div class="hero-text">
+            <!-- Eyebrow -->
+            <div class="hero-eyebrow">
+              <div class="hero-eyebrow-dot" aria-hidden="true"><i class="fa-solid fa-bolt" style="font-size:9px;"></i></div>
+              Premium Shopping Experience
+            </div>
+
+            <!-- Main Headline with Typing Effect -->
+            <h1 class="hero-title">
+              <span class="line">Everything</span>
+              <span class="line">You Love.</span>
+              <span class="line"><span id="typing-text" aria-live="polite">Electronics</span><span class="typing-cursor" aria-hidden="true"></span></span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="hero-subtitle">
+              Discover a curated world of premium products — from cutting-edge electronics to luxury fashion. Delivered to your door with care.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="hero-actions">
+              <a href="pages/shop.html" class="btn btn-primary btn-lg" id="hero-shop-btn">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                Shop Now
+              </a>
+              <a href="#categories-section" class="btn btn-secondary btn-lg">
+                Explore Categories <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="hero-stats" aria-label="Site statistics">
+              <div class="hero-stat">
+                <div class="hero-stat-value"><span data-counter="50000" data-suffix="+">50,000+</span></div>
+                <div class="hero-stat-label">Happy Customers</div>
+              </div>
+              <div class="hero-stat-sep" aria-hidden="true"></div>
+              <div class="hero-stat">
+                <div class="hero-stat-value"><span data-counter="40" data-suffix="+">40+</span></div>
+                <div class="hero-stat-label">Categories</div>
+              </div>
+              <div class="hero-stat-sep" aria-hidden="true"></div>
+              <div class="hero-stat">
+                <div class="hero-stat-value">4.9<span style="font-size:1.5rem;">★</span></div>
+                <div class="hero-stat-label">Avg. Rating</div>
+              </div>
+            </div>
+          </div><!-- /hero-text -->
+
+          <!-- Hero Visual -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-image-wrapper">
+              <img
+                src="assets/images/hero_showcase.png"
+                alt="Premium product showcase"
+                class="hero-image"
+                loading="eager"
+              />
+            </div>
+
+            <!-- Floating badges -->
+            <div class="hero-float-badge hero-float-badge-1" style="top:-1rem;left:-2rem;">
+              <div class="hero-product-pill">
+                <div class="hero-product-pill-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                <div>
+                  <div class="hero-product-pill-label">Free Shipping</div>
+                  <div class="hero-product-pill-value">On orders over $99</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-float-badge hero-float-badge-2" style="bottom:2rem;right:-2rem;">
+              <div class="hero-product-pill">
+                <div class="hero-product-pill-icon" style="background:var(--color-success);">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                  <div class="hero-product-pill-label">Secure Payments</div>
+                  <div class="hero-product-pill-value">256-bit SSL encrypted</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-float-badge hero-float-badge-3" style="bottom:6rem;left:-1rem;">
+              <div class="hero-product-pill">
+                <div class="hero-product-pill-icon" style="background:var(--color-warning);">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div>
+                  <div class="hero-product-pill-label">Top Rated</div>
+                  <div class="hero-product-pill-value">50,000+ 5-star reviews</div>
+                </div>
+              </div>
+            </div>
+          </div><!-- /hero-visual -->
+
+        </div><!-- /hero-inner -->
+      </div><!-- /container -->
+
+      <!-- Scroll Indicator -->
+      <div class="hero-scroll" id="hero-scroll-btn" role="button" tabindex="0" aria-label="Scroll down to explore">
+        <span class="hero-scroll-text">Scroll</span>
+        <div class="hero-scroll-arrow"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         CATEGORIES SECTION
+         ════════════════════════════════════════════════════════ -->
+    <section class="section section--sm" id="categories-section" aria-label="Shop by category">
+      <div class="container">
+        <div class="section-header section-header--centered">
+          <div>
+            <div class="section-eyebrow" aria-hidden="true">Explore</div>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Find exactly what you're looking for across our premium collections.</p>
+          </div>
+        </div>
+        <div class="categories-grid" id="categories-grid" role="list" aria-label="Product categories">
+          <!-- Rendered by home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         BEST SELLERS
+         ════════════════════════════════════════════════════════ -->
+    <section class="section" aria-label="Best selling products">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow" aria-hidden="true">Popular</div>
+            <h2 class="section-title">Best Sellers</h2>
+            <p class="section-subtitle">Our most-loved products, chosen by thousands of happy customers.</p>
+          </div>
+          <a href="pages/shop.html?filter=bestseller" class="section-link" aria-label="View all best sellers">
+            View All <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="products-grid" id="best-sellers-grid" role="list" aria-label="Best selling products grid">
+          <!-- Rendered by home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         FLASH SALE
+         ════════════════════════════════════════════════════════ -->
+    <section class="flash-sale-section" aria-label="Flash sale" id="flash-sale">
+      <div class="container">
+        <div class="flash-sale-header">
+          <div class="flash-sale-left">
+            <div class="flash-sale-eyebrow">Limited Time Offer</div>
+            <h2 class="flash-sale-title">
+              <i class="fa-solid fa-bolt flash-icon" aria-hidden="true"></i>
+              Flash Sale
+            </h2>
+            <p class="flash-sale-subtitle">Incredible deals, while stocks last. Don't miss out!</p>
+          </div>
+
+          <!-- Countdown Timer -->
+          <div class="countdown" aria-label="Time remaining in flash sale">
+            <div class="countdown-unit">
+              <div class="countdown-value" id="sale-hours" aria-label="Hours">08</div>
+              <div class="countdown-label">Hours</div>
+            </div>
+            <div class="countdown-sep" aria-hidden="true">:</div>
+            <div class="countdown-unit">
+              <div class="countdown-value" id="sale-minutes" aria-label="Minutes">00</div>
+              <div class="countdown-label">Mins</div>
+            </div>
+            <div class="countdown-sep" aria-hidden="true">:</div>
+            <div class="countdown-unit">
+              <div class="countdown-value" id="sale-seconds" aria-label="Seconds">00</div>
+              <div class="countdown-label">Secs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-products-grid" id="flash-sale-grid" role="list" aria-label="Flash sale products">
+          <!-- Rendered by home.js -->
+        </div>
+
+        <div style="text-align:center;margin-top:2.5rem;">
+          <a href="pages/shop.html?filter=sale" class="btn btn-white btn-lg">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i> View All Deals
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         TRENDING PRODUCTS
+         ════════════════════════════════════════════════════════ -->
+    <section class="section" aria-label="Trending products">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow" aria-hidden="true">Hot Right Now</div>
+            <h2 class="section-title">Trending</h2>
+            <p class="section-subtitle">What everyone is shopping right now.</p>
+          </div>
+          <a href="pages/shop.html?filter=trending" class="section-link" aria-label="View all trending">
+            See All <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="products-grid" id="trending-grid" role="list" aria-label="Trending products grid">
+          <!-- Rendered by home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         STATS / COUNTER SECTION
+         ════════════════════════════════════════════════════════ -->
+    <section class="stats-section" aria-label="Company statistics">
+      <div class="container">
+        <div class="stats-grid" role="list">
+          <div class="stat-card reveal" role="listitem">
+            <div class="stat-icon" aria-hidden="true"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-number" data-counter="50000" data-suffix="+">50,000+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div class="stat-card reveal reveal-delay-2" role="listitem">
+            <div class="stat-icon" aria-hidden="true"><i class="fa-solid fa-box"></i></div>
+            <div class="stat-number" data-counter="40" data-suffix="+">40+</div>
+            <div class="stat-label">Categories</div>
+          </div>
+          <div class="stat-card reveal reveal-delay-3" role="listitem">
+            <div class="stat-icon" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
+            <div class="stat-number" data-counter="1000000" data-suffix="+">1M+</div>
+            <div class="stat-label">Products Sold</div>
+          </div>
+          <div class="stat-card reveal reveal-delay-4" role="listitem">
+            <div class="stat-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="stat-number">4.9<span style="font-size:1.5rem;">★</span></div>
+            <div class="stat-label">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         CUSTOMER REVIEWS
+         ════════════════════════════════════════════════════════ -->
+    <section class="section" aria-label="Customer reviews">
+      <div class="container">
+        <div class="section-header section-header--centered">
+          <div>
+            <div class="section-eyebrow" aria-hidden="true">Testimonials</div>
+            <h2 class="section-title">Loved by Customers</h2>
+            <p class="section-subtitle">Real reviews from real people who shop with us every day.</p>
+          </div>
+        </div>
+
+        <!-- Overall rating summary -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:3rem;">
+          <div style="font-size:3.5rem;font-weight:900;font-family:var(--font-heading);color:var(--color-text-primary);">4.9</div>
+          <div>
+            <div class="stars" style="font-size:1.25rem;" aria-label="4.9 out of 5 stars">
+              <i class="fa-solid fa-star filled"></i>
+              <i class="fa-solid fa-star filled"></i>
+              <i class="fa-solid fa-star filled"></i>
+              <i class="fa-solid fa-star filled"></i>
+              <i class="fa-solid fa-star-half-stroke filled"></i>
+            </div>
+            <div style="font-size:.875rem;color:var(--color-text-muted);margin-top:.25rem;">Based on 50,000+ reviews</div>
+          </div>
+        </div>
+
+        <div class="reviews-carousel" id="reviews-carousel" role="region" aria-label="Customer reviews carousel" aria-roledescription="carousel">
+          <div class="reviews-track" id="reviews-track" aria-live="off">
+            <!-- Rendered by home.js -->
+          </div>
+        </div>
+
+        <div class="carousel-controls" aria-label="Carousel navigation">
+          <button class="carousel-btn" id="carousel-prev" aria-label="Previous review">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Slide indicators"></div>
+          <button class="carousel-btn" id="carousel-next" aria-label="Next review">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         FEATURED BRANDS MARQUEE
+         ════════════════════════════════════════════════════════ -->
+    <section class="brands-section" aria-label="Featured brands">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:2rem;">
+          <div class="section-eyebrow" style="justify-content:center;" aria-hidden="true">Trusted By</div>
+          <h2 style="font-size:1.5rem;font-weight:700;color:var(--color-text-secondary);">Premium Brands, All in One Place</h2>
+        </div>
+      </div>
+      <div class="marquee-wrapper" aria-hidden="true">
+        <div class="marquee-track" id="brand-marquee">
+          <!-- Rendered by home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         NEWSLETTER SECTION
+         ════════════════════════════════════════════════════════ -->
+    <section class="newsletter-section" aria-label="Newsletter subscription" id="newsletter">
+      <div class="container">
+        <div class="newsletter-card reveal-scale">
+          <div class="newsletter-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
+          <h2 class="newsletter-title">Stay in the Loop</h2>
+          <p class="newsletter-subtitle">Get exclusive deals, early access to new arrivals, and style inspiration delivered to your inbox.</p>
+
+          <form class="newsletter-form" id="newsletter-form" novalidate aria-label="Newsletter subscription form">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="newsletter-email"
+              class="form-input"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-label="Email address for newsletter"
+            />
+            <button type="submit" class="btn btn-primary" id="newsletter-submit">
+              Subscribe
+            </button>
+          </form>
+
+          <p class="newsletter-privacy">
+            <i class="fa-solid fa-lock" style="font-size:.75rem;" aria-hidden="true"></i>
+            No spam, ever. Unsubscribe at any time. <a href="#" style="color:var(--color-text-secondary);">Privacy Policy</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         CTA SECTION
+         ════════════════════════════════════════════════════════ -->
+    <section class="cta-section" aria-label="Call to action">
+      <div class="container">
+        <div class="cta-card reveal-scale">
+          <div class="cta-content" style="position:relative;z-index:1;">
+            <div class="cta-eyebrow">Start Your Journey</div>
+            <h2 class="cta-title">Ready to Shop Smarter?</h2>
+            <p class="cta-subtitle">Join 50,000+ happy customers who trust Online Hub for premium products, fast delivery, and exceptional service.</p>
+          </div>
+          <div class="cta-actions" style="position:relative;z-index:1;">
+            <a href="pages/shop.html" class="btn btn-white btn-xl">
+              <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Shop Now
+            </a>
+            <a href="pages/login.html#signup" class="btn btn-lg" style="color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.25);">
+              Create Account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /page-content -->
+
+  <!-- ── Footer ────────────────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+
+      <!-- Footer Top -->
+      <div class="footer-top">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="Online Hub - Home">
+            <div class="footer-logo-icon" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></div>
+            <span class="footer-logo-text">OnlineHub</span>
+          </a>
+          <p class="footer-tagline">Everything You Love. All in One Place. Premium products, curated for you.</p>
+          <nav class="footer-social" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="Follow us on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" class="social-link" aria-label="Follow us on Twitter"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="#" class="social-link" aria-label="Follow us on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" class="social-link" aria-label="Watch us on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            <a href="#" class="social-link" aria-label="Follow us on Pinterest"><i class="fa-brands fa-pinterest" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+
+        <!-- Company Links -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Company</h3>
+          <nav class="footer-links" aria-label="Company navigation">
+            <a href="#" class="footer-link">About Us</a>
+            <a href="#" class="footer-link">Careers</a>
+            <a href="#" class="footer-link">Press</a>
+            <a href="#" class="footer-link">Blog</a>
+            <a href="#" class="footer-link">Sustainability</a>
+          </nav>
+        </div>
+
+        <!-- Shop Links -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Shop</h3>
+          <nav class="footer-links" aria-label="Shop navigation">
+            <a href="pages/shop.html" class="footer-link">All Products</a>
+            <a href="pages/shop.html?filter=new" class="footer-link">New Arrivals</a>
+            <a href="pages/shop.html?filter=bestseller" class="footer-link">Best Sellers</a>
+            <a href="pages/shop.html?filter=sale" class="footer-link">Sale</a>
+            <a href="pages/wishlist.html" class="footer-link">Wishlist</a>
+          </nav>
+        </div>
+
+        <!-- Support Links -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Support</h3>
+          <nav class="footer-links" aria-label="Support navigation">
+            <a href="#" class="footer-link">Help Center</a>
+            <a href="#" class="footer-link">Contact Us</a>
+            <a href="#" class="footer-link">Track Order</a>
+            <a href="#" class="footer-link">Returns & Exchanges</a>
+            <a href="#" class="footer-link">FAQs</a>
+          </nav>
+        </div>
+
+        <!-- Legal Links -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Legal</h3>
+          <nav class="footer-links" aria-label="Legal navigation">
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Cookie Policy</a>
+            <a href="#" class="footer-link">GDPR</a>
+            <a href="#" class="footer-link">Sitemap</a>
+          </nav>
+        </div>
+
+      </div><!-- /footer-top -->
+
+      <!-- Footer Newsletter -->
+      <div class="footer-newsletter">
+        <div class="footer-newsletter-inner">
+          <div class="footer-newsletter-text">
+            <h3 class="footer-newsletter-title">Subscribe to our newsletter</h3>
+            <p class="footer-newsletter-subtitle">Get the latest deals and style updates straight to your inbox.</p>
+          </div>
+          <form class="footer-newsletter-form" id="footer-newsletter-form" novalidate aria-label="Footer newsletter form">
+            <label for="footer-newsletter-email" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="footer-newsletter-email"
+              class="newsletter-input"
+              placeholder="your@email.com"
+              autocomplete="email"
+              required
+              aria-required="true"
+            />
+            <button type="submit" class="newsletter-btn">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; 2025 Online Hub. All rights reserved. Designed with ❤️
+        </p>
+        <nav class="footer-bottom-links" aria-label="Footer bottom navigation">
+          <a href="#" class="footer-bottom-link">Privacy</a>
+          <a href="#" class="footer-bottom-link">Terms</a>
+          <a href="#" class="footer-bottom-link">Cookies</a>
+        </nav>
+        <div class="footer-payment" aria-label="Accepted payment methods">
+          <div class="payment-badge">Visa</div>
+          <div class="payment-badge">MC</div>
+          <div class="payment-badge">Amex</div>
+          <div class="payment-badge">UPI</div>
+          <div class="payment-badge">PayPal</div>
+        </div>
+      </div>
+
+    </div><!-- /container -->
+  </footer>
+
+  <!-- ── Toast Notifications Container ────────────────────────── -->
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <!-- ── Quick View Modal ──────────────────────────────────────── -->
+  <div class="modal-backdrop" id="quick-view-modal" role="dialog" aria-modal="true" aria-label="Product quick view">
+    <div class="modal modal--wide">
+      <div class="modal-header">
+        <h2 class="modal-title">Quick View</h2>
+        <button class="modal-close" id="quick-view-close" aria-label="Close quick view">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="quick-view-body">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Floating Action Buttons ───────────────────────────────── -->
+  <div class="fab-group" aria-label="Floating action buttons">
+    <a href="pages/cart.html" class="fab fab-primary" style="position:relative;" aria-label="Open cart" title="Cart" id="cart-fab">
+      <i class="fa-regular fa-bag-shopping" aria-hidden="true"></i>
+      <span class="fab-badge cart-count" style="display:none;">0</span>
+    </a>
+    <a href="pages/wishlist.html" class="fab fab-white" style="position:relative;" aria-label="Open wishlist" title="Wishlist">
+      <i class="fa-regular fa-heart" aria-hidden="true"></i>
+      <span class="fab-badge wishlist-count" style="display:none;background:var(--color-error);">0</span>
+    </a>
+    <button class="fab fab-white fab-back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+      <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- ── JavaScript Files (correct load order) ─────────────────── -->
+  <!--
+    Load order:
+    1. store.js  — LocalStorage manager (no dependencies)
+    2. data.js   — Seed data (depends on: store.js)
+    3. ui.js     — UI utilities (depends on: store.js)
+    4. app.js    — App init (depends on: store.js, data.js, ui.js, navbar.js)
+    5. navbar.js — Navbar (depends on: store.js, ui.js, app.js)
+    6. home.js   — Home page (depends on: all above)
+  -->
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
+
+  <!-- Footer newsletter form handler (inline, minimal) -->
+  <script>
+    document.getElementById('footer-newsletter-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = this.querySelector('input[type="email"]');
+      const email = input && input.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        UI.toast('Please enter a valid email address', 'error', 'Invalid Email');
+        return;
+      }
+      UI.toast('Welcome! You\'ve subscribed to our newsletter.', 'success', '🎉 Subscribed!');
+      if (input) input.value = '';
+    });
+
+    // Quick view close handler
+    document.getElementById('quick-view-close').addEventListener('click', function() {
+      UI.closeModal('quick-view-modal');
+    });
+  </script>
+
+</body>
+</html>

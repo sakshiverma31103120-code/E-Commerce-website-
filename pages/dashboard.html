@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Online Hub</title>
+  <script>window.OH_ROOT = '../';</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="../index.html" class="navbar-logo">
+        <div class="logo-icon"></div>
+        <span>Online Hub</span>
+      </a>
+      <nav class="navbar-menu desktop-only">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="#" class="nav-link">Deals</a>
+      </nav>
+      <div class="navbar-actions">
+        <a href="dashboard.html" class="nav-action-btn profile-trigger active" aria-label="Profile">
+          <i class="fa-regular fa-user"></i>
+        </a>
+        <a href="cart.html" class="nav-action-btn cart-trigger" aria-label="Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge-count cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-page">
+    <div class="dashboard-container">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="dashboard-sidebar">
+        <div class="user-profile-card">
+          <div class="user-avatar user-avatar-text"></div>
+          <div class="user-info">
+            <span class="user-name user-name-display">Loading...</span>
+            <span class="user-email user-email-display">loading@example.com</span>
+          </div>
+        </div>
+        
+        <nav class="dashboard-nav">
+          <div class="nav-item active" data-target="home">
+            <div class="nav-item-left"><i class="fa-solid fa-house"></i> Dashboard</div>
+          </div>
+          <div class="nav-item" data-target="profile">
+            <div class="nav-item-left"><i class="fa-regular fa-user"></i> My Profile</div>
+          </div>
+          <div class="nav-item" data-target="orders">
+            <div class="nav-item-left"><i class="fa-solid fa-box-open"></i> Order History</div>
+          </div>
+          <div class="nav-item" data-target="wishlist">
+            <div class="nav-item-left"><i class="fa-regular fa-heart"></i> Wishlist</div>
+            <span class="nav-badge" id="nav-badge-wishlist" style="display:none;">0</span>
+          </div>
+          <div class="nav-item" data-target="addresses">
+            <div class="nav-item-left"><i class="fa-regular fa-address-book"></i> Saved Addresses</div>
+          </div>
+          <div class="nav-item" data-target="notifications">
+            <div class="nav-item-left"><i class="fa-regular fa-bell"></i> Notifications</div>
+            <span class="nav-badge" id="nav-badge-notifications" style="display:none;">0</span>
+          </div>
+          <div class="nav-item" data-target="settings">
+            <div class="nav-item-left"><i class="fa-solid fa-gear"></i> Settings</div>
+          </div>
+          <div class="nav-item logout" id="logout-btn">
+            <div class="nav-item-left"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</div>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="dashboard-main">
+        
+        <!-- Dashboard Home -->
+        <section id="section-home" class="dashboard-section active">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Welcome back, <span class="user-name-display">User</span>!</h1>
+              <p class="section-subtitle">Here is what's happening with your account today.</p>
+            </div>
+          </div>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
+              <div>
+                <div class="stat-value" id="stat-orders">0</div>
+                <div class="stat-label">Total Orders</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-regular fa-heart"></i></div>
+              <div>
+                <div class="stat-value" id="stat-wishlist">0</div>
+                <div class="stat-label">Wishlist Items</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+              <div>
+                <div class="stat-value">Hub+</div>
+                <div class="stat-label">Membership Status</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <h3 class="dash-card-title">Recent Activity</h3>
+            <div id="recent-activity-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+          
+          <div class="dash-card">
+            <h3 class="dash-card-title">Analytics (Demo)</h3>
+            <div style="height: 200px; display:flex; align-items:flex-end; gap:10%; padding-top:20px; border-bottom: 1px solid var(--color-border-light);">
+              <div style="flex:1; background:var(--color-accent); height:40%; border-radius:4px 4px 0 0; opacity:0.5;"></div>
+              <div style="flex:1; background:var(--color-accent); height:70%; border-radius:4px 4px 0 0; opacity:0.7;"></div>
+              <div style="flex:1; background:var(--color-accent); height:30%; border-radius:4px 4px 0 0; opacity:0.4;"></div>
+              <div style="flex:1; background:var(--color-accent); height:90%; border-radius:4px 4px 0 0; opacity:1;"></div>
+              <div style="flex:1; background:var(--color-accent); height:60%; border-radius:4px 4px 0 0; opacity:0.6;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:0.75rem; color:var(--color-text-muted);">
+              <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile Settings -->
+        <section id="section-profile" class="dashboard-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">My Profile</h1>
+              <p class="section-subtitle">Update your personal information.</p>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="profile-picture-upload">
+              <div class="upload-avatar user-avatar-text"></div>
+              <div class="upload-actions">
+                <button class="btn btn-secondary btn-sm">Change Picture</button>
+                <span style="font-size:0.75rem; color:var(--color-text-muted);">JPG, GIF or PNG. Max size of 2MB</span>
+              </div>
+            </div>
+
+            <form id="form-profile">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="profile-name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control" id="profile-email" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" id="profile-phone" placeholder="Enter phone number">
+                </div>
+                <div class="form-group full" style="margin-top:1rem;">
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="dash-card">
+            <h3 class="dash-card-title">Change Password</h3>
+            <form id="form-password">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Current Password</label>
+                  <input type="password" class="form-control" id="pass-current" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">New Password</label>
+                  <input type="password" class="form-control" id="pass-new" required>
+                </div>
+                <div class="form-group full" style="margin-top:1rem;">
+                  <button type="submit" class="btn btn-secondary">Update Password</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Order History -->
+        <section id="section-orders" class="dashboard-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Order History</h1>
+              <p class="section-subtitle">Track, return, or reorder items.</p>
+            </div>
+          </div>
+          
+          <div class="order-list" id="orders-list">
+            <!-- Rendered via JS -->
+            <div class="skeleton-box" style="height: 200px; width: 100%;"></div>
+            <div class="skeleton-box" style="height: 200px; width: 100%;"></div>
+          </div>
+        </section>
+
+        <!-- Wishlist -->
+        <section id="section-wishlist" class="dashboard-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">My Wishlist</h1>
+              <p class="section-subtitle">Items you have saved for later.</p>
+            </div>
+          </div>
+          
+          <div class="order-list" id="wishlist-grid">
+            <!-- Rendered via JS -->
+          </div>
+        </section>
+
+        <!-- Saved Addresses -->
+        <section id="section-addresses" class="dashboard-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Saved Addresses</h1>
+              <p class="section-subtitle">Manage your delivery and billing addresses.</p>
+            </div>
+            <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add New</button>
+          </div>
+          
+          <div class="address-grid" id="address-list">
+            <!-- Rendered via JS -->
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section id="section-notifications" class="dashboard-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Notifications</h1>
+              <p class="section-subtitle">Updates about your account and orders.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm">Mark all as read</button>
+          </div>
+          
+          <div class="dash-card">
+            <div class="notification-list" id="notif-list">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section id="section-settings" class="dashboard-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Settings</h1>
+              <p class="section-subtitle">Customize your experience on Online Hub.</p>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="settings-group">
+              <h3 class="settings-group-title">Appearance</h3>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <span class="setting-name">Dark Mode</span>
+                  <span class="setting-desc">Switch between light and dark theme.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="theme-toggle">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3 class="settings-group-title">Notifications</h3>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <span class="setting-name">Order Updates</span>
+                  <span class="setting-desc">Receive SMS and Email updates on order status.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <span class="setting-name">Promotions & Offers</span>
+                  <span class="setting-desc">Receive marketing emails and exclusive discounts.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="settings-group">
+              <h3 class="settings-group-title">Regional</h3>
+              <div class="setting-row" style="border:none;">
+                <div class="setting-info">
+                  <span class="setting-name">Language</span>
+                </div>
+                <select class="form-control" style="width:150px; padding:0.5rem;">
+                  <option>English (US)</option>
+                  <option>English (UK)</option>
+                  <option>Spanish</option>
+                  <option>French</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/navbar.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+
+</body>
+</html>

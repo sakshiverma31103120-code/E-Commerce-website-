@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Online Hub</title>
+  <script>window.OH_ROOT = '../';</script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-mode">
+
+  <div class="admin-layout">
+    
+    <!-- Sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a href="../index.html" class="admin-brand">
+        <i class="fa-solid fa-bag-shopping"></i> Online Hub
+      </a>
+      
+      <nav class="admin-nav" id="admin-nav">
+        <div class="admin-nav-group">Main</div>
+        <a href="#overview" class="admin-nav-item active" data-target="overview"><i class="fa-solid fa-chart-pie"></i> Overview</a>
+        
+        <div class="admin-nav-group">E-Commerce</div>
+        <a href="#products" class="admin-nav-item" data-target="products"><i class="fa-solid fa-box"></i> Products</a>
+        <a href="#orders" class="admin-nav-item" data-target="orders"><i class="fa-solid fa-cart-shopping"></i> Orders</a>
+        <a href="#customers" class="admin-nav-item" data-target="customers"><i class="fa-solid fa-users"></i> Customers</a>
+        <a href="#inventory" class="admin-nav-item" data-target="inventory"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a>
+        
+        <div class="admin-nav-group">Growth</div>
+        <a href="#analytics" class="admin-nav-item" data-target="analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+        <a href="#coupons" class="admin-nav-item" data-target="coupons"><i class="fa-solid fa-ticket"></i> Coupons</a>
+        <a href="#reviews" class="admin-nav-item" data-target="reviews"><i class="fa-regular fa-star"></i> Reviews</a>
+        
+        <div class="admin-nav-group">System</div>
+        <a href="#settings" class="admin-nav-item" data-target="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <main class="admin-main">
+      
+      <!-- Top Header -->
+      <header class="admin-header">
+        <div class="header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+          <div class="header-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search...">
+          </div>
+        </div>
+        
+        <div class="header-right">
+          <button class="header-icon-btn" onclick="Admin.showSection('notifications')">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge">5</span>
+          </button>
+          
+          <div class="admin-profile" id="admin-profile-dropdown">
+            <div class="admin-avatar">A</div>
+            <div class="admin-name" id="header-admin-name">Admin User</div>
+            <i class="fa-solid fa-chevron-down" style="font-size:0.75rem; color:var(--admin-text-muted);"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <div class="admin-content" id="admin-content">
+        
+        <!-- 1. OVERVIEW -->
+        <section id="section-overview" class="admin-section active">
+          <div class="section-header">
+            <h1 class="section-title">Dashboard Overview</h1>
+            <button class="btn btn-primary" onclick="Admin.showModal('product-modal')"><i class="fa-solid fa-plus"></i> Add Product</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="admin-card stat-card">
+              <div class="stat-info">
+                <div class="stat-value" id="overview-revenue">$0</div>
+                <div class="stat-label">Total Revenue</div>
+              </div>
+              <div class="stat-icon" style="background:rgba(16,185,129,0.1); color:var(--admin-success);"><i class="fa-solid fa-dollar-sign"></i></div>
+            </div>
+            
+            <div class="admin-card stat-card">
+              <div class="stat-info">
+                <div class="stat-value" id="overview-orders">0</div>
+                <div class="stat-label">Total Orders</div>
+              </div>
+              <div class="stat-icon" style="background:rgba(59,130,246,0.1); color:#3B82F6;"><i class="fa-solid fa-bag-shopping"></i></div>
+            </div>
+
+            <div class="admin-card stat-card">
+              <div class="stat-info">
+                <div class="stat-value" id="overview-customers">0</div>
+                <div class="stat-label">Total Customers</div>
+              </div>
+              <div class="stat-icon" style="background:rgba(245,158,11,0.1); color:var(--admin-warning);"><i class="fa-solid fa-users"></i></div>
+            </div>
+
+            <div class="admin-card stat-card">
+              <div class="stat-info">
+                <div class="stat-value" id="overview-products">0</div>
+                <div class="stat-label">Total Products</div>
+              </div>
+              <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+            </div>
+          </div>
+          
+          <div class="form-grid">
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3 class="admin-card-title">Recent Orders</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead><tr><th>Order ID</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead>
+                  <tbody id="overview-recent-orders"></tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div class="admin-card">
+              <div class="admin-card-header">
+                <h3 class="admin-card-title">Low Stock Alerts</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead><tr><th>Product</th><th>Stock</th><th>Status</th></tr></thead>
+                  <tbody id="overview-low-stock"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PRODUCTS -->
+        <section id="section-products" class="admin-section">
+          <div class="section-header">
+            <h1 class="section-title">Products</h1>
+            <button class="btn btn-primary" onclick="Admin.showModal('product-modal')"><i class="fa-solid fa-plus"></i> Add New Product</button>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div class="header-search" style="width:250px;"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="product-search" placeholder="Search products..."></div>
+              <select class="form-control" id="product-category-filter"><option value="all">All Categories</option></select>
+            </div>
+            <div class="table-responsive"><table class="admin-table"><thead><tr><th><input type="checkbox"></th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="products-tbody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- 3. ORDERS -->
+        <section id="section-orders" class="admin-section">
+          <div class="section-header"><h1 class="section-title">Order Management</h1></div>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div class="header-search" style="width:250px;"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="order-search" placeholder="Search by Order ID..."></div>
+              <select class="form-control" id="order-status-filter"><option value="all">All Statuses</option><option value="Pending">Pending</option><option value="Confirmed">Confirmed</option><option value="Shipped">Shipped</option><option value="Delivered">Delivered</option><option value="Cancelled">Cancelled</option></select>
+            </div>
+            <div class="table-responsive"><table class="admin-table"><thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="orders-tbody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- 4. CUSTOMERS -->
+        <section id="section-customers" class="admin-section">
+          <div class="section-header"><h1 class="section-title">Customers</h1></div>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div class="header-search" style="width:250px;"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="customer-search" placeholder="Search customers..."></div>
+            </div>
+            <div class="table-responsive"><table class="admin-table"><thead><tr><th>Customer</th><th>Total Orders</th><th>Total Spent</th><th>Status</th><th>Actions</th></tr></thead><tbody id="customers-tbody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- 5. INVENTORY -->
+        <section id="section-inventory" class="admin-section">
+          <div class="section-header"><h1 class="section-title">Inventory Management</h1></div>
+          <div class="admin-card">
+            <div class="table-responsive"><table class="admin-table"><thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="inventory-tbody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- 6. ANALYTICS -->
+        <section id="section-analytics" class="admin-section">
+          <div class="section-header"><h1 class="section-title">Analytics Dashboard</h1></div>
+          <div class="form-grid">
+            <div class="admin-card">
+              <h3 class="admin-card-title">Monthly Revenue</h3>
+              <div style="height: 250px; display:flex; align-items:flex-end; gap:5%; padding-top:20px;">
+                <div style="flex:1; background:rgba(59,130,246,0.6); height:40%; border-radius:4px 4px 0 0;"></div>
+                <div style="flex:1; background:rgba(59,130,246,0.8); height:70%; border-radius:4px 4px 0 0;"></div>
+                <div style="flex:1; background:var(--admin-accent); height:90%; border-radius:4px 4px 0 0;"></div>
+                <div style="flex:1; background:rgba(59,130,246,0.5); height:50%; border-radius:4px 4px 0 0;"></div>
+                <div style="flex:1; background:rgba(59,130,246,0.9); height:80%; border-radius:4px 4px 0 0;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:0.75rem; color:var(--admin-text-muted);">
+                <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span>
+              </div>
+            </div>
+            <div class="admin-card">
+              <h3 class="admin-card-title">Top Selling Categories</h3>
+              <div style="height:250px; display:flex; align-items:center; justify-content:center;">
+                <!-- CSS donut chart mockup -->
+                <div style="width:150px; height:150px; border-radius:50%; background:conic-gradient(var(--admin-accent) 0% 40%, rgba(59,130,246,0.8) 40% 70%, var(--admin-success) 70% 90%, var(--admin-warning) 90% 100%); position:relative;">
+                  <div style="position:absolute; inset:25px; background:white; border-radius:50%;"></div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:center; gap:1rem; margin-top:1rem; font-size:0.75rem; color:var(--admin-text-muted);">
+                <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:50%;background:var(--admin-accent);"></span> Electronics</span>
+                <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:50%;background:rgba(59,130,246,0.8);"></span> Fashion</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. COUPONS -->
+        <section id="section-coupons" class="admin-section">
+          <div class="section-header">
+            <h1 class="section-title">Coupons & Promotions</h1>
+            <button class="btn btn-primary" onclick="Admin.showModal('coupon-modal')"><i class="fa-solid fa-plus"></i> Create Coupon</button>
+          </div>
+          <div class="admin-card">
+            <div class="table-responsive"><table class="admin-table"><thead><tr><th>Code</th><th>Discount</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead><tbody id="coupons-tbody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- 8. REVIEWS -->
+        <section id="section-reviews" class="admin-section">
+          <div class="section-header"><h1 class="section-title">Product Reviews</h1></div>
+          <div class="admin-card">
+            <div class="table-responsive"><table class="admin-table"><thead><tr><th>Product</th><th>Customer</th><th>Rating</th><th>Comment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="reviews-tbody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- 9. SETTINGS -->
+        <section id="section-settings" class="admin-section">
+          <div class="section-header"><h1 class="section-title">Store Settings</h1></div>
+          <div class="form-grid">
+            <div class="admin-card">
+              <h3 class="admin-card-title">General Information</h3>
+              <div class="form-group" style="margin-bottom:1rem;"><label class="form-label">Store Name</label><input type="text" class="form-control" value="Online Hub"></div>
+              <div class="form-group" style="margin-bottom:1rem;"><label class="form-label">Contact Email</label><input type="email" class="form-control" value="support@onlinehub.com"></div>
+              <button class="btn btn-primary" onclick="UI.toast('Settings Saved', 'success')">Save Settings</button>
+            </div>
+            <div class="admin-card">
+              <h3 class="admin-card-title">Currency & Taxes</h3>
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label class="form-label">Currency</label>
+                <select class="form-control"><option>USD ($)</option><option>EUR (€)</option><option>GBP (£)</option></select>
+              </div>
+              <div class="form-group" style="margin-bottom:1rem;"><label class="form-label">Default Tax Rate (%)</label><input type="number" class="form-control" value="18"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. NOTIFICATIONS -->
+        <section id="section-notifications" class="admin-section">
+          <div class="section-header"><h1 class="section-title">Notifications</h1><button class="btn btn-secondary">Mark All as Read</button></div>
+          <div class="admin-card">
+            <div style="padding:1rem; border-bottom:1px solid var(--admin-border); display:flex; gap:1rem;">
+              <div class="stat-icon" style="background:rgba(59,130,246,0.1); color:#3B82F6; width:40px; height:40px; font-size:1rem;"><i class="fa-solid fa-cart-shopping"></i></div>
+              <div><div style="font-weight:700;">New Order #ORD-123</div><div style="font-size:0.875rem; color:var(--admin-text-muted);">User placed a new order for $1,299.</div></div>
+            </div>
+            <div style="padding:1rem; display:flex; gap:1rem;">
+              <div class="stat-icon" style="background:rgba(239,68,68,0.1); color:var(--admin-danger); width:40px; height:40px; font-size:1rem;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div><div style="font-weight:700;">Low Stock Alert</div><div style="font-size:0.875rem; color:var(--admin-text-muted);">MacBook Air M2 is down to 2 units.</div></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div class="admin-modal-overlay" id="product-modal"><div class="admin-modal"><div class="modal-header"><div class="modal-title" id="product-modal-title">Add New Product</div><button class="modal-close" onclick="Admin.closeModal('product-modal')"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body"><form id="product-form"><input type="hidden" id="product-id"><div class="form-grid"><div class="form-group full"><label class="form-label">Product Name</label><input type="text" id="product-name" class="form-control" required></div><div class="form-group"><label class="form-label">Price ($)</label><input type="number" id="product-price" class="form-control" step="0.01" required></div><div class="form-group"><label class="form-label">Original Price ($)</label><input type="number" id="product-original-price" class="form-control" step="0.01"></div><div class="form-group"><label class="form-label">Category</label><select id="product-category" class="form-control" required><option value="electronics">Electronics</option><option value="fashion">Fashion</option><option value="home">Home & Living</option><option value="beauty">Beauty</option><option value="sports">Sports</option></select></div><div class="form-group"><label class="form-label">Stock Quantity</label><input type="number" id="product-stock" class="form-control" required></div><div class="form-group full"><label class="form-label">Description</label><textarea id="product-desc" class="form-control" required></textarea></div><div class="form-group full"><label class="form-label">Image URL (relative to root)</label><input type="text" id="product-image" class="form-control" value="assets/images/cat_electronics.png"></div></div></form></div><div class="modal-footer"><button class="btn btn-secondary" onclick="Admin.closeModal('product-modal')">Cancel</button><button class="btn btn-primary" onclick="Admin.saveProduct()">Save Product</button></div></div></div>
+
+  <div class="admin-modal-overlay" id="order-modal"><div class="admin-modal" style="max-width:400px;"><div class="modal-header"><div class="modal-title">Update Order Status</div><button class="modal-close" onclick="Admin.closeModal('order-modal')"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body"><input type="hidden" id="edit-order-id"><div class="form-group"><label class="form-label">Status</label><select id="edit-order-status" class="form-control"><option value="Pending">Pending</option><option value="Confirmed">Confirmed</option><option value="Shipped">Shipped</option><option value="Delivered">Delivered</option><option value="Cancelled">Cancelled</option></select></div></div><div class="modal-footer"><button class="btn btn-primary" onclick="Admin.saveOrderStatus()">Update</button></div></div></div>
+
+  <div class="admin-modal-overlay" id="coupon-modal"><div class="admin-modal" style="max-width:400px;"><div class="modal-header"><div class="modal-title">Create Coupon</div><button class="modal-close" onclick="Admin.closeModal('coupon-modal')"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body"><div class="form-group"><label class="form-label">Code</label><input type="text" id="coupon-code" class="form-control" required></div><div class="form-group" style="margin-top:1rem;"><label class="form-label">Discount (%)</label><input type="number" id="coupon-discount" class="form-control" required></div><div class="form-group" style="margin-top:1rem;"><label class="form-label">Expiry Date</label><input type="date" id="coupon-expiry" class="form-control" required></div></div><div class="modal-footer"><button class="btn btn-primary" onclick="Admin.saveCoupon()">Save Coupon</button></div></div></div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

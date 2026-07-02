@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — Online Hub</title>
+  <script>window.OH_ROOT = '../';</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-header">
+        <div class="auth-logo"><i class="fa-solid fa-bag-shopping"></i></div>
+        <h1 class="auth-title">Create an account</h1>
+        <p class="auth-subtitle">Join Online Hub today.</p>
+      </div>
+
+      <form id="signup-form">
+        <div class="auth-form-group">
+          <input type="text" id="signup-name" class="auth-input" placeholder=" " required>
+          <label class="auth-label">Full Name</label>
+        </div>
+        <div class="auth-form-group">
+          <input type="email" id="signup-email" class="auth-input" placeholder=" " required>
+          <label class="auth-label">Email address</label>
+        </div>
+        <div class="auth-form-group" style="margin-bottom:0.5rem;">
+          <input type="password" id="signup-password" class="auth-input" placeholder=" " required>
+          <label class="auth-label">Password</label>
+          <i class="fa-regular fa-eye password-toggle"></i>
+        </div>
+        <div class="password-strength" style="margin-bottom: 1.5rem;">
+          <div class="strength-bar" id="strength-bar"></div>
+        </div>
+        
+        <div class="auth-actions" style="justify-content: flex-start;">
+          <label class="remember-me">
+            <input type="checkbox" required> I agree to the <a href="#" style="color:var(--color-accent);margin-left:4px;">Terms & Conditions</a>
+          </label>
+        </div>
+
+        <button type="submit" class="auth-btn">Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Log in</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+</html>
